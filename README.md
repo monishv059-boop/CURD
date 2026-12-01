@@ -18,13 +18,39 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 10. Run the Django development server and perform all CRUD operations through the web browser.
 
 ## PROGRAM
+~~~
+<title>Delete Student</title>
+~~~
+~~~
+<h1>Delete Student</h1>
 
+<p>
+    Are you sure you want to delete
+    <strong>{{ student.full_name }}</strong>?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Yes, Delete
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'home' %}">
+    Cancel
+</a>
+~~~
 
 
 ## OUTPUT
+![alt text](3.1.png)
 
-
-
+![alt text](3.2.png)
 ## RESULT
 
 A Django-based CRUD web application was successfully developed to perform Create, Read, Update, and Delete operations on student records using SQLite as the backend database.
